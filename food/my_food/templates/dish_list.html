@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+  /* Page container */
+  .menu-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .menu-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #f4b400;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Filter form */
+  .filter-form {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-column-gap: 12px;
+    grid-row-gap: 10px;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+  .filter-field { display: flex; flex-direction: column; }
+  .filter-label { font-weight: 700; font-size: 0.9rem; color: #555; margin-bottom: 0.25rem; }
+  .filter-input, .filter-select { padding: 0.45rem 0.6rem; border: 1px solid #ccc; border-radius: 6px; }
+  .filter-btn { padding: 0.5rem 0.9rem; border: none; border-radius: 6px; background: #f4b400; color: #fff; font-weight: 700; cursor: pointer; }
+  .filter-btn:hover { background: #e0a800; }
+  /* Layout: Category spans 4, Min 3, Max 3, Button 2 on md+ */
+  .col-cat { grid-column: span 12; }
+  .col-min { grid-column: span 6; }
+  .col-max { grid-column: span 6; }
+  .col-btn { grid-column: span 12; }
+  @media (min-width: 768px) {
+    .col-cat { grid-column: span 4; }
+    .col-min { grid-column: span 3; }
+    .col-max { grid-column: span 3; }
+    .col-btn { grid-column: span 2; }
+  }
+  .filter-input::-webkit-outer-spin-button,
+  .filter-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .filter-input[type=number] { -moz-appearance: textfield; }
+
+  /* Dish list */
+  .dish-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .dish-item {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .dish-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .dish-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .dish-content {
+    padding: 1rem;
+  }
+
+  .dish-content h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    color: #444;
+  }
+
+  .dish-price {
+    font-weight: bold;
+    color: #f4b400;
+    margin-bottom: 0.5rem;
+  }
+
+  .dish-category {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+
+  .dish-description {
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  .no-dishes {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #999;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="menu-container">
+  <h1 class="menu-title">Our Menu</h1>
+
+  <!-- Filter form -->
+  <form method="get" class="filter-form">
+    <div class="filter-field col-cat">
+      <label class="filter-label" for="category">Category</label>
+      <select class="filter-select" name="category" id="category">
+        <option value="">All</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-field col-min">
+      <label class="filter-label" for="min_price">Min Price</label>
+      <input class="filter-input" type="number" name="min_price" id="min_price" min="0" step="1" placeholder="0" value="{{ request.GET.min_price }}">
+    </div>
+
+    <div class="filter-field col-max">
+      <label class="filter-label" for="max_price">Max Price</label>
+      <input class="filter-input" type="number" name="max_price" id="max_price" min="0" step="1" placeholder="1000" value="{{ request.GET.max_price }}">
+    </div>
+
+    <div class="filter-field col-btn">
+      <label class="filter-label" style="visibility:hidden;">Action</label>
+      <button class="filter-btn" type="submit">Filter</button>
+    </div>
+  </form>
+
+  <ul class="dish-list">
+    {% for dish in dishes %}
+      <li class="dish-item">
+        {% if dish.image %}
+          <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-img" loading="lazy">
+        {% else %}
+          <img src="https://via.placeholder.com/600x400?text={{ dish.name|urlencode }}" alt="{{ dish.name }}" class="dish-img" loading="lazy">
+        {% endif %}
+        <div class="dish-content">
+          <h3>
+            <a href="{% url 'my_food:dish_detail' dish.id %}">{{ dish.name }}</a>
+          </h3>
+          <div class="dish-price">₹{{ dish.price }}</div>
+          {% if dish.category %}
+            <div class="dish-category">
+              Category:
+              <a href="?category={{ dish.category.id }}">{{ dish.category.name }}</a>
+            </div>
+          {% endif %}
+          {% if dish.description %}
+            <p class="dish-description">{{ dish.description }}</p>
+          {% endif %}
+        </div>
+      </li>
+    {% empty %}
+      <li class="no-dishes">No dishes available.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
+

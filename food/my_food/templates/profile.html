@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<Style>
+  .profile-container { max-width: 900px; margin: 2rem auto; padding: 1rem; }
+  .profile-card { background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); padding: 1.5rem; }
+  .profile-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .profile-id { display: flex; align-items: center; }
+  .profile-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-right: 1rem; background: #f0f0f0; border: 3px solid #f4b400; }
+  .profile-name { font-size: 1.4rem; font-weight: 700; }
+  .profile-sub { color: #6c757d; }
+  .profile-actions { display: flex; gap: 0.5rem; }
+  .divider { height: 1px; background: #eee; margin: 1rem 0; }
+  .detail-row { display: grid; grid-template-columns: 180px 1fr; gap: .75rem; padding: .5rem 0; }
+  .detail-label { font-weight: 600; color: #555; }
+  .detail-value { color: #333; }
+  .profile-form .form-group label { font-weight: 600; }
+  .hidden { display: none; }
+</Style>
+{% endblock %}
+{% block content %}
+
+<div class="profile-container" id="profileRoot" data-edit="{{ edit_mode|yesno:'1,0' }}">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-id">
+        {% if profile.avatar %}
+          <img class="profile-avatar" src="{{ profile.avatar.url }}" alt="Avatar">
+        {% else %}
+          <img class="profile-avatar" src="https://ui-avatars.com/api/?name={{ request.user.get_full_name|default:request.user.username|urlencode }}&size=128&background=f4b400&color=fff" alt="Avatar">
+        {% endif %}
+        <div>
+          <div class="profile-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+          <div class="profile-sub">{{ request.user.email }}</div>
+        </div>
+      </div>
+      <div class="profile-actions">
+        <a id="btnEdit" class="btn btn-warning" href="{% url 'my_food:profile' %}?edit=1"><i class="fa fa-edit"></i> Edit</a>
+        <a href="{% url 'my_food:order_list' %}" class="btn btn-outline-secondary"><i class="fa fa-list"></i> Orders</a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Read-only details -->
+    <div id="detailsView"{% if edit_mode %} class="hidden"{% endif %}>
+      <div class="detail-row">
+        <div class="detail-label">Full Name</div>
+        <div class="detail-value">{{ request.user.get_full_name|default:"—" }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Username</div>
+        <div class="detail-value">{{ request.user.username|default:"—" }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Email</div>
+        <div class="detail-value">{{ request.user.email|default:"—" }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Phone</div>
+        <div class="detail-value">{{ profile.phone|default:"—" }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Address</div>
+        <div class="detail-value">{{ profile.address|linebreaksbr|default:"—" }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Bio</div>
+        <div class="detail-value">{{ profile.bio|linebreaksbr|default:"—" }}</div>
+      </div>
+    </div>
+
+    <!-- Edit form (hidden initially) -->
+    <div id="editView" class="{% if not edit_mode %}hidden{% endif %}">
+      <form class="profile-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+          <div class="form-group">
+            <label for="id_avatar">Avatar</label>
+            {{ form.avatar }}
+            <small class="form-text text-muted">Recommended: square image, up to 2MB.</small>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="id_phone">Phone</label>
+          {{ form.phone }}
+        </div>
+        <div class="form-group">
+          <label for="id_address">Address</label>
+          {{ form.address }}
+        </div>
+        <div class="form-group">
+          <label for="id_bio">Bio</label>
+          {{ form.bio }}
+        </div>
+        <div class="profile-actions">
+          <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+          <button class="btn btn-light" type="button" onclick="toggleEdit(false)"><i class="fa fa-times"></i> Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleEdit(isEdit) {
+    var details = document.getElementById('detailsView');
+    var edit = document.getElementById('editView');
+    var btn = document.getElementById('btnEdit');
+    if (isEdit) {
+      details.classList.add('hidden');
+      edit.classList.remove('hidden');
+      btn.classList.add('hidden');
+    } else {
+      edit.classList.add('hidden');
+      details.classList.remove('hidden');
+      btn.classList.remove('hidden');
+    }
+  }
+  // Auto-open edit mode when requested
+  document.addEventListener('DOMContentLoaded', function() {
+    var root = document.getElementById('profileRoot');
+    var shouldEdit = root && root.getAttribute('data-edit') === '1';
+    if (shouldEdit) { toggleEdit(true); }
+
+    var btnEdit = document.getElementById('btnEdit');
+    if (btnEdit) {
+      btnEdit.addEventListener('click', function(e) {
+        // Enhance: toggle without navigating
+        e.preventDefault();
+        toggleEdit(true);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+      });
+    }
+
+    // Avatar live preview
+    var input = document.getElementById('id_avatar');
+    if (input) {
+      input.addEventListener('change', function(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(evt) {
+          var imgs = document.getElementsByClassName('profile-avatar');
+          for (var i = 0; i < imgs.length; i++) {
+            imgs[i].src = evt.target.result;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  });
+</script>
+{% endblock %}
+
+

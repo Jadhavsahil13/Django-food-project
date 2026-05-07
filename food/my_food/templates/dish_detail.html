@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+  .dish-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+  }
+
+  .dish-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .dish-title {
+    font-size: 2rem;
+    color: #333;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .dish-price {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #f4b400;
+    margin-bottom: 0.5rem;
+  }
+
+  .dish-category {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .dish-description {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .quantity-input {
+    width: 60px;
+    text-align: center;
+    padding: 0.3rem;
+    margin-right: 0.5rem;
+  }
+
+  .add-cart-btn {
+    background-color: #f4b400;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .add-cart-btn:hover {
+    background-color: #e0a800;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
+    color: #007bff;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: #0056b3;
+  }
+</style>
+{% endblock %}
+{% block content %}
+<div class="dish-container">
+  {% if dish.image %}
+    <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-img">
+  {% endif %}
+  <h1 class="dish-title">{{ dish.name }}</h1>
+  <div class="dish-price">₹{{ dish.price }}</div>
+  {% if dish.category %}
+    <div class="dish-category">Category: {{ dish.category.name }}</div>
+  {% endif %}
+  {% if dish.description %}
+    <p class="dish-description">{{ dish.description }}</p>
+  {% endif %}
+
+  <!-- Add to Cart Form -->
+  <form action="{% url 'my_food:add_to_cart' dish.id %}" method="post">
+    {% csrf_token %}
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" name="quantity" value="1" min="1" class="quantity-input">
+    <button type="submit" class="add-cart-btn">Add to Cart</button>
+  </form>
+
+  <a href="{% url 'my_food:dish_list' %}" class="back-link">← Back to Menu</a>
+</div>
+{% endblock %}

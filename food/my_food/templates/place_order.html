@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="d-flex align-items-center mb-4">
+    <span class="badge badge-primary mr-2">1</span>
+    <span class="mr-3">Cart</span>
+    <i class="fa fa-angle-right mr-3"></i>
+    <span class="badge badge-primary mr-2">2</span>
+    <strong>Checkout</strong>
+  </div>
+  <h2 class="mb-4">Checkout</h2>
+
+  {% if success %}
+    <div class="alert alert-success">
+      Your order has been placed successfully! {% if order %}Order ID: <strong>#{{ order.id }}</strong>{% endif %}
+    </div>
+    <a href="{% url 'my_food:dish_list' %}" class="btn btn-primary">Continue Shopping</a>
+  {% else %}
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    {% if cart and cart.items.all %}
+      <div class="row">
+        <div class="col-lg-7 mb-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-4"><i class="fa fa-map-marker mr-2"></i>Delivery Details</h5>
+              <form method="post">
+                {% csrf_token %}
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control" placeholder="John Doe" required>
+                  </div>
+                  <div class="form-group col-md-6">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" class="form-control" placeholder="9876543210" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="address">Delivery Address</label>
+                  <textarea id="address" name="address" rows="3" class="form-control" placeholder="House no, Street, City, Pincode" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg">Confirm Order</button>
+                <a href="{% url 'my_food:cart' %}" class="btn btn-link">Back to Cart</a>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card shadow-sm sticky-top" style="top: 90px;">
+            <div class="card-body">
+              <h5 class="card-title">Order Summary</h5>
+              <ul class="list-group list-group-flush mb-3">
+                {% for item in cart.items.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <span>{{ item.quantity }} x {{ item.dish.name }}</span>
+                  <span>₹{{ item.subtotal }}</span>
+                </li>
+                {% endfor %}
+                <li class="list-group-item d-flex justify-content-between align-items-center font-weight-bold">
+                  <span>Total</span>
+                  <span>₹{{ cart.total_amount }}</span>
+                </li>
+              </ul>
+              <div class="d-flex align-items-center text-muted small">
+                <i class="fa fa-lock mr-2"></i> Secure checkout
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-info">Your cart is empty.</div>
+      <a href="{% url 'my_food:dish_list' %}" class="btn btn-primary">Browse Dishes</a>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+
+

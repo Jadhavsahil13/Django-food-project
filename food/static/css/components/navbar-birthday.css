@@ -1,0 +1,220 @@
+/* ==========================================
+   BIRTHDAY PARTY NAVBAR ENHANCEMENTS
+   ========================================== */
+
+/* Birthday Party Specific Navbar Styling */
+.birthday-navbar {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95)) !important;
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 2px solid rgba(244, 180, 0, 0.6);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+.birthday-navbar .navbar-brand {
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.birthday-navbar .navbar-brand::after {
+  content: '🎉';
+  position: absolute;
+  right: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  animation: bounce 2s infinite;
+}
+
+.birthday-navbar .navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 600;
+  padding-left: .5rem;
+  padding-right: .5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.birthday-navbar .navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: .5rem;
+  right: .5rem;
+  bottom: .25rem;
+  height: 3px;
+  background: linear-gradient(90deg, #f4b400, #ff7e00);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease, opacity .3s ease;
+  border-radius: 2px;
+}
+
+.birthday-navbar .navbar-nav .nav-link:hover { 
+  color: #f4b400 !important; 
+  transform: translateY(-2px);
+}
+
+.birthday-navbar .navbar-nav .nav-link.active { 
+  color: #f4b400 !important; 
+}
+
+.birthday-navbar .navbar-nav .nav-link.active::after, 
+.birthday-navbar .navbar-nav .nav-link:hover::after { 
+  opacity: 1; 
+  transform: scaleX(1); 
+}
+
+/* Birthday themed dropdown */
+.birthday-navbar .dropdown-menu {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95)) !important;
+  border: 1px solid rgba(244, 180, 0, 0.3);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.birthday-navbar .dropdown-item {
+  color: #ffffff !important;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.birthday-navbar .dropdown-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: linear-gradient(90deg, #f4b400, #ff7e00);
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+.birthday-navbar .dropdown-item:hover {
+  background: transparent !important;
+  color: #f4b400 !important;
+  transform: translateX(5px);
+}
+
+.birthday-navbar .dropdown-item:hover::before {
+  width: 100%;
+}
+
+/* Birthday themed icons */
+.birthday-navbar .icon-nav {
+  color: #fff;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.birthday-navbar .icon-nav:hover {
+  color: #f4b400;
+  transform: scale(1.1);
+}
+
+.birthday-navbar .icon-bell {
+  position: relative;
+}
+
+.birthday-navbar .notif-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: linear-gradient(135deg, #f4b400, #ff7e00);
+  color: #fff;
+  border-radius: 999px;
+  font-size: .7rem;
+  padding: .15rem .35rem;
+  box-shadow: 0 2px 6px rgba(244, 180, 0, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.birthday-navbar .cart-badge {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  box-shadow: 0 2px 6px rgba(255, 107, 107, 0.5);
+  animation: pulse 2s infinite;
+}
+
+/* Birthday themed avatar */
+.birthday-navbar .avatar-initials {
+  border: 2px solid #f4b400;
+  box-shadow: 0 0 10px rgba(244, 180, 0, 0.5);
+  animation: glow 2s infinite alternate;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(-50%);
+  }
+  40% {
+    transform: translateY(-60%);
+  }
+  60% {
+    transform: translateY(-55%);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(244, 180, 0, 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(244, 180, 0, 0.8);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .birthday-navbar .navbar-brand::after {
+    display: none;
+  }
+  
+  .birthday-navbar .navbar-nav .nav-link:hover {
+    transform: none;
+  }
+  
+  .birthday-navbar .dropdown-item:hover {
+    transform: none;
+  }
+}
+
+/* Special birthday party indicator */
+.birthday-navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f4b400, #ff7e00, #f4b400);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+

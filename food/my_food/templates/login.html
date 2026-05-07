@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+
+.min-vh-100 {
+  min-height: 100vh;
+}
+.bg-opacity-90 {
+  background-color: rgba(33,37,41, 0.97);
+}
+.rounded-4 {
+  border-radius: 1.2rem;
+}
+.shadow-lg {
+  box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.36);
+}
+.d-block {
+  display: block;
+}
+</style>
+
+{% endblock %}
+
+{% block content %}
+<section class="min-vh-100 bg-dark bg-opacity-90 d-flex align-items-center justify-content-center p-4">
+  <div class="bg-light rounded-4 shadow-lg p-5 w-100" style="max-width: 420px;">
+    <h3 class="mb-4 fw-bold text-uppercase text-center text-primary">Login</h3>
+    <form method="post" class="">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+     
+      <div class="form-group mb-4">
+        {{ form.username.label_tag }}
+        {{ form.username }}
+        <div class="invalid-feedback d-block">
+          {{ form.username.errors }}
+        </div>
+      </div>
+      <div class="form-group mb-4">
+        {{ form.password.label_tag }}
+        {{ form.password }}
+        <div class="invalid-feedback d-block">
+          {{ form.password.errors }}
+        </div>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg rounded-pill text-white">Log In</button>
+      </div>
+      <div class="text-center mt-3">
+        <small class="text-secondary">
+          Don't have an account? <a href="{% url 'my_food:register' %}" class="link-primary text-decoration-none">Sign up</a>
+        </small>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/birthday_party.css' %}">
+<link rel="stylesheet" href="{% static 'css/components/navbar-birthday.css' %}">
+<style>
+  .navbar {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95)) !important;
+    border-bottom: 2px solid rgba(244, 180, 0, 0.6);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  }
+  
+  .navbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f4b400, #ff7e00, #f4b400);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <h1 class="service-hero">Birthday Party Catering</h1>
+    <p class="service-subtitle">Make your special day unforgettable with our amazing birthday party catering services</p>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-birthday-cake"></i>
+          </div>
+          <h3 class="feature-title">Custom Birthday Cakes</h3>
+          <p class="feature-desc">Beautiful, delicious custom cakes designed just for your celebration. From simple to elaborate designs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-users"></i>
+          </div>
+          <h3 class="feature-title">Party Packages</h3>
+          <p class="feature-desc">Complete party packages including food, decorations, and entertainment options for all ages.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-gift"></i>
+          </div>
+          <h3 class="feature-title">Special Themes</h3>
+          <p class="feature-desc">Themed parties with matching food, decorations, and activities. Superhero, princess, or any theme you choose.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-child"></i>
+          </div>
+          <h3 class="feature-title">Kids Menu</h3>
+          <p class="feature-desc">Kid-friendly menu options including finger foods, healthy snacks, and fun treats that children love.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-clock-o"></i>
+          </div>
+          <h3 class="feature-title">Flexible Timing</h3>
+          <p class="feature-desc">We work around your schedule. Morning, afternoon, or evening parties - we accommodate your timing.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-heart"></i>
+          </div>
+          <h3 class="feature-title">Memorable Moments</h3>
+          <p class="feature-desc">Create lasting memories with our attention to detail and commitment to making your day special.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+  <div class="container">
+    <h2 class="text-center mb-5">Birthday Party Gallery</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Birthday Cake">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Kids Party">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Party Decorations">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title">Ready to Plan Your Perfect Birthday Party?</h2>
+    <p>Let us make your special day unforgettable with our amazing catering services!</p>
+    <a href="{% url 'my_food:contact' %}" class="cta-btn">Get Quote Now</a>
+  </div>
+</section>
+
+<script>
+// Birthday party specific enhancements
+document.addEventListener('DOMContentLoaded', function() {
+  // Add scroll animations
+  const elements = document.querySelectorAll('.feature-card, .gallery-item');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+  
+  elements.forEach(element => {
+    element.style.animationPlayState = 'paused';
+    observer.observe(element);
+  });
+  
+  // Add birthday party specific effects
+  const navbar = document.querySelector('.navbar');
+  if (navbar) {
+    navbar.style.position = 'relative';
+    navbar.style.overflow = 'hidden';
+  }
+});
+</script>
+{% endblock %}

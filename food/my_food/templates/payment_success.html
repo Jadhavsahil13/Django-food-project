@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:600px; margin:2rem auto; padding:2rem; background:#fff; border-radius:10px; text-align:center;">
+    <h2>Payment Successful!</h2>
+    <p>Thank you for your order.</p>
+    <a href="{% url 'my_food:dish_list' %}" style="display:inline-block; padding:0.8rem 1.5rem; background:#3399cc; color:#fff; text-decoration:none; border-radius:5px;">Back to Menu</a>
+</div>
+{% endblock %}

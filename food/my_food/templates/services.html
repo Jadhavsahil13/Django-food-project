@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/services.css' %}">
+{% endblock %}
+
+{% block content %}
+    
+    <section class="services-hero">
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <div class="col-md-8 text-center">
+            <h1 class="element-animate">Our Services</h1>
+            <p class="lead element-animate">Professional catering services for every occasion</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="services-grid">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-fish"></span>
+              <h4>Birthday Parties</h4>
+              <p>Make your special day unforgettable with our birthday party catering. Fun, delicious, and stress-free celebrations.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-coffee-cup"></span>
+              <h4>Wedding Parties</h4>
+              <p>Elegant wedding catering services. From intimate ceremonies to grand receptions, we make your dream wedding come true.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-salad"></span>
+              <h4>Wedding Destinations</h4>
+              <p>Destination wedding catering services. We travel to your chosen location to create magical moments wherever you say "I do".</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-cheers"></span>
+              <h4>Corporate Events</h4>
+              <p>Professional catering for conferences, seminars, and corporate gatherings. Impress your clients and colleagues.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-fish"></span>
+              <h4>Private Dining</h4>
+              <p>Intimate private dining experiences. Perfect for anniversaries, proposals, or special family gatherings.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-coffee-cup"></span>
+              <h4>Food Trucks</h4>
+              <p>Mobile catering services for outdoor events, festivals, and casual gatherings. Fresh food wherever you need it.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="service-card element-animate">
+              <span class="service-icon flaticon-salad"></span>
+              <h4>Custom Menus</h4>
+              <p>Tailored menu creation for any occasion. Dietary restrictions, cultural preferences, and special requests accommodated.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+    // Add animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('.element-animate');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+      
+      elements.forEach(element => {
+        observer.observe(element);
+      });
+    });
+    </script>
+
+{% endblock %}

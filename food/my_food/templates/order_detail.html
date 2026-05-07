@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .order-detail-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .order-detail-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #f4b400;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+
+  .order-info {
+    margin-bottom: 2rem;
+  }
+
+  .order-info p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+    color: #555;
+  }
+
+  .order-items {
+    list-style: none;
+    padding: 0;
+  }
+
+  .order-item {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .order-item h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #444;
+  }
+
+  .order-item p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0.2rem 0;
+  }
+</style>
+
+<div class="order-detail-container">
+  <h1 class="order-detail-title">Order #{{ order.id }}</h1>
+
+  <div class="order-info">
+    <p>Status: <strong>{{ order.get_status_display }}</strong></p>
+    <p>Payment Status: <strong>{{ order.payment_status|title }}</strong></p>
+    <p>Total Amount: <strong>₹{{ order.total_amount }}</strong></p>
+    <p>Razorpay Order ID: <strong>{{ order.razorpay_order_id|default:'—' }}</strong></p>
+    <p>Date: <strong>{{ order.created_at|date:"Y-m-d H:i" }}</strong></p>
+    {% if order.can_cancel %}
+      <p><a href="{% url 'my_food:cancel_order' order.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this order?')">Cancel Order</a></p>
+    {% endif %}
+  </div>
+
+  <h2>Items</h2>
+  <ul class="order-items">
+    {% for item in order.items.all %}
+      <li class="order-item">
+        <h3>{{ item.dish.name }}</h3>
+        <p>Quantity: {{ item.quantity }}</p>
+        <p>Price per Dish: ₹{{ item.price|floatformat:2 }}</p>
+        <p>Subtotal: ₹{{ item.subtotal|floatformat:2 }}</p>
+      </li>
+    {% empty %}
+      <li class="order-item">No items in this order.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

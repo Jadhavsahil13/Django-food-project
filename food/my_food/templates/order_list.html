@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .orders-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .orders-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #f4b400;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+
+  .orders-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .order-item {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 1rem;
+  }
+
+  .order-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .order-header {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 0.5rem;
+  }
+
+  .order-status {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+
+  .order-amount {
+    font-weight: bold;
+    color: #f4b400;
+    margin-bottom: 0.5rem;
+  }
+
+  .order-date {
+    font-size: 0.85rem;
+    color: #888;
+  }
+
+  .no-orders {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #999;
+  }
+</style>
+
+<div class="orders-container">
+  <h1 class="orders-title">Your Orders</h1>
+
+  <ul class="orders-list">
+    {% for order in orders %}
+      <li class="order-item">
+        <div class="order-header">
+          <a href="{% url 'my_food:order_detail' order.id %}">Order #{{ order.id }}</a>
+        </div>
+        <div class="order-status">Status: {{ order.get_status_display }}</div>
+        <div class="order-status">Payment: {{ order.payment_status|title }}</div>
+        <div class="order-amount">Total: ₹{{ order.total_amount }}</div>
+        <div class="order-date">{{ order.created_at|date:"Y-m-d H:i" }}</div>
+      </li>
+    {% empty %}
+      <li class="no-orders">No orders yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

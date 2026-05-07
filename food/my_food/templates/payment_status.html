@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  {% if status == 'success' %}
+    <div class="alert alert-success">Payment successful!</div>
+  {% else %}
+    <div class="alert alert-danger">Payment failed or cancelled.</div>
+  {% endif %}
+  <a href="{% url 'my_food:dish_list' %}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}
+
+

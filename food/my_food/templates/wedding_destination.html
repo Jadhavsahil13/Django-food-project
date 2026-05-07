@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+  .hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 0 80px;
+    color: white;
+    text-align: center;
+  }
+  
+  .service-hero {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  .service-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+  }
+  
+  .features-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+  }
+  
+  .feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f4b400, #e0a800);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+  }
+  
+  .feature-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  
+  .feature-desc {
+    color: #666;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  .gallery-section {
+    padding: 80px 0;
+  }
+  
+  .gallery-item {
+    margin-bottom: 2rem;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  
+  .gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+  
+  .cta-section {
+    background: linear-gradient(135deg, #f4b400, #e0a800);
+    padding: 80px 0;
+    text-align: center;
+    color: white;
+  }
+  
+  .cta-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  
+  .cta-btn {
+    background: white;
+    color: #f4b400;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 2rem;
+    transition: all 0.3s ease;
+  }
+  
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    color: #e0a800;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <h1 class="service-hero">Wedding Destinations</h1>
+    <p class="service-subtitle">Create magical moments wherever you say "I do" with our destination wedding catering services</p>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-plane"></i>
+          </div>
+          <h3 class="feature-title">Travel Anywhere</h3>
+          <p class="feature-desc">We travel to your dream destination - beaches, mountains, gardens, or any special location you choose.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-heart"></i>
+          </div>
+          <h3 class="feature-title">Romantic Menus</h3>
+          <p class="feature-desc">Elegant, romantic menus designed for destination weddings with local flavors and international cuisine.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-map-marker"></i>
+          </div>
+          <h3 class="feature-title">Location Setup</h3>
+          <p class="feature-desc">Complete setup and service at remote locations. We handle everything from transportation to cleanup.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-users"></i>
+          </div>
+          <h3 class="feature-title">Professional Staff</h3>
+          <p class="feature-desc">Experienced wedding staff who travel with us to ensure your destination wedding runs perfectly.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-cutlery"></i>
+          </div>
+          <h3 class="feature-title">Fresh Ingredients</h3>
+          <p class="feature-desc">We source the freshest local ingredients and prepare everything on-site for the best quality.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa fa-star"></i>
+          </div>
+          <h3 class="feature-title">Memorable Experience</h3>
+          <p class="feature-desc">Create unforgettable memories with our attention to detail and commitment to your perfect day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+  <div class="container">
+    <h2 class="text-center mb-5" style="font-size: 2.5rem; font-weight: 700; color: #333;">Destination Wedding Gallery</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Beach Wedding">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Mountain Wedding">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Garden Wedding">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title">Ready for Your Dream Destination Wedding?</h2>
+    <p style="font-size: 1.2rem; margin-bottom: 0;">Let us bring the magic to your chosen location and create memories that last a lifetime!</p>
+    <a href="{% url 'my_food:contact' %}" class="cta-btn">Plan Your Wedding</a>
+  </div>
+</section>
+{% endblock %}
